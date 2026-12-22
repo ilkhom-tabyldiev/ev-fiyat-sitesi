@@ -2,7 +2,7 @@
 
 Evin net alanı (m²) ve ilçesi girildiğinde tahmini fiyatını gösteren web sitesi. Bulut Bilişim dersi için hazırlandı.
 
-**Canlı site:** BURAYA_RENDER_LINKI
+**Canlı site:** https://ev-fiyat-sitesi.onrender.com/
 
 ## Nasıl çalışıyor?
 
