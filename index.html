@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>İstanbul ev fiyat tahmini</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 48px 20px; background: #eaf0ee; color: #17302b; font: 17px/1.5 system-ui, sans-serif; }
+    main { max-width: 440px; margin: 0 auto; }
+    h1 { margin: 0 0 8px; font-size: 32px; line-height: 1.15; }
+    form { margin-top: 28px; }
+    label { display: block; margin: 18px 0 6px; font-weight: 600; }
+    input, select, button { width: 100%; padding: 13px 14px; font: inherit; color: inherit; border-radius: 8px; }
+    input, select { background: #fff; border: 1px solid #7f958f; }
+    button { margin-top: 24px; border: 0; background: #0f5c4c; color: #fff; font-weight: 600; cursor: pointer; }
+    button:hover { background: #0b473b; }
+    :focus-visible { outline: 3px solid #e0a030; outline-offset: 2px; }
+    .sonuc { margin-top: 28px; padding-top: 20px; border-top: 2px solid #17302b; }
+    .sonuc strong { display: block; font-size: 38px; line-height: 1.2; }
+    .hata { margin-top: 20px; color: #a32414; font-weight: 600; }
+    .not { margin-top: 28px; font-size: 14px; color: #48605a; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>İstanbul ev fiyat tahmini</h1>
+    <div>Evin net alanını ve ilçesini gir, tahmini fiyatını gör.</div>
+
+    <form method="post">
+      <label for="m2">Net alan (m²)</label>
+      <input id="m2" name="m2" type="number" min="30" max="400" step="any" required placeholder="Örnek: 100" value="{{ m2 }}">
+
+      <label for="ilce">İlçe</label>
+      <select id="ilce" name="ilce" required>
+        <option value="">İlçe seç</option>
+        {% for kod, ad in secenekler.items() %}
+        <option value="{{ kod }}" {% if kod == ilce %}selected{% endif %}>{{ ad }}</option>
+        {% endfor %}
+      </select>
+
+      <button>Fiyatı tahmin et</button>
+    </form>
+
+    {% if hata %}<p class="hata" role="alert">{{ hata }}</p>{% endif %}
+
+    {% if sonuc %}
+    <div class="sonuc" role="status">
+      Tahmini fiyat
+      <strong>{{ sonuc }} TL</strong>
+    </div>
+    {% endif %}
+
+    <p class="not">Tahminler 2021 sonu – Mart 2022 ilan fiyatlarına dayanır, bugünkü fiyatlar değildir. Tahminlerin yarısı %34'ten fazla sapabilir.</p>
+  </main>
+</body>
+</html>
